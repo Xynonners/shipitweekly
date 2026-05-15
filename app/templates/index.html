@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ app_name }}</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="ticker-bar">
+      <div class="ticker-content">
+        <span class="ticker-item"><span class="ticker-label">S&P 500</span> 5,432.10 <span class="ticker-up">+1.2%</span></span>
+        <span class="ticker-item"><span class="ticker-label">NASDAQ</span> 17,123.45 <span class="ticker-up">+1.8%</span></span>
+        <span class="ticker-item"><span class="ticker-label">10Y YIELD</span> 4.12% <span class="ticker-down">-8bp</span></span>
+        <span class="ticker-item"><span class="ticker-label">GOLD</span> $2,451 <span class="ticker-up">+2.1%</span></span>
+        <span class="ticker-item"><span class="ticker-label">BTC</span> $67,240 <span class="ticker-up">+3.4%</span></span>
+        <span class="ticker-item"><span class="ticker-label">OIL</span> $81.50 <span class="ticker-down">-3.2%</span></span>
+        <span class="ticker-item"><span class="ticker-label">EUR/USD</span> 1.0720 <span class="ticker-down">-0.4%</span></span>
+        <span class="ticker-item"><span class="ticker-label">S&P 500</span> 5,432.10 <span class="ticker-up">+1.2%</span></span>
+        <span class="ticker-item"><span class="ticker-label">NASDAQ</span> 17,123.45 <span class="ticker-up">+1.8%</span></span>
+        <span class="ticker-item"><span class="ticker-label">10Y YIELD</span> 4.12% <span class="ticker-down">-8bp</span></span>
+        <span class="ticker-item"><span class="ticker-label">GOLD</span> $2,451 <span class="ticker-up">+2.1%</span></span>
+        <span class="ticker-item"><span class="ticker-label">BTC</span> $67,240 <span class="ticker-up">+3.4%</span></span>
+        <span class="ticker-item"><span class="ticker-label">OIL</span> $81.50 <span class="ticker-down">-3.2%</span></span>
+        <span class="ticker-item"><span class="ticker-label">EUR/USD</span> 1.0720 <span class="ticker-down">-0.4%</span></span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="/">
+          <div class="brand-icon">MA</div>
+          <span>Market Analyst</span>
+        </a>
+        <div class="nav-links">
+          <a href="#latest">Latest</a>
+          <a href="#archive">Archive</a>
+          <a href="#subscribe">Subscribe</a>
+          <a href="/admin">Admin</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">Market intelligence, summarized</p>
+        <h1>Daily signals without the market noise.</h1>
+        <p>
+          A focused briefing room for concise market summaries, searchable history, category
+          filters, and email digests for readers who need the point quickly.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#archive">Browse archive</a>
+          <a class="btn btn-secondary" href="#subscribe">Get the digest</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="stats-bar" class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-value" id="stat-summaries">0</span>
+          <span class="stat-label">Published Summaries</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="stat-categories">0</span>
+          <span class="stat-label">Categories Covered</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="stat-subscribers">0</span>
+          <span class="stat-label">Active Subscribers</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="stat-updated">Just now</span>
+          <span class="stat-label">Last Updated</span>
+        </div>
+      </section>
+
+      <section id="latest" class="panel latest-panel">
+        <div class="panel-header">
+          <div class="panel-header-left">
+            <p class="eyebrow">Newest publication</p>
+            <h2>Latest Summary</h2>
+          </div>
+          <span class="badge">Live</span>
+        </div>
+        <article id="latest-summary" class="summary-card featured empty-state">Loading latest summary...</article>
+      </section>
+
+      <section id="archive" class="panel">
+        <div class="panel-header">
+          <div class="panel-header-left">
+            <p class="eyebrow">Research archive</p>
+            <h2>Browse Summaries</h2>
+            <p id="archive-count">Search by topic, headline, or category.</p>
+          </div>
+          <form id="filters" class="filters">
+            <input id="search" name="search" type="search" placeholder="Search by keyword" />
+            <select id="category" name="category">
+              <option value="">All categories</option>
+            </select>
+            <button class="btn btn-primary" type="submit">Search</button>
+          </form>
+        </div>
+        <div id="summary-list" class="summary-grid"></div>
+      </section>
+
+      <section id="subscribe" class="panel subscribe-panel">
+        <div class="subscribe-grid">
+          <div>
+            <p class="eyebrow">Email digest</p>
+            <h2>Stay informed, twice a week.</h2>
+            <p>
+              Get the latest market summaries delivered to your inbox. No spam, no noise—just the
+              signals that matter. Unsubscribe anytime.
+            </p>
+            <div class="subscribe-perks">
+              <span class="perk">Twice-weekly delivery</span>
+              <span class="perk">Curated summaries</span>
+              <span class="perk">One-click unsubscribe</span>
+            </div>
+          </div>
+          <div class="subscribe-forms">
+            <form id="subscribe-form">
+              <div class="input-group">
+                <input id="subscribe-email" type="email" placeholder="you@company.com" required />
+                <button class="btn btn-primary" type="submit">Subscribe</button>
+              </div>
+            </form>
+            <form id="unsubscribe-form">
+              <div class="input-group">
+                <input id="unsubscribe-email" type="email" placeholder="you@company.com" required />
+                <button class="btn btn-secondary" type="submit">Unsubscribe</button>
+              </div>
+            </form>
+            <p id="subscription-status" class="status-text"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="brand-icon">MA</div>
+          <span>Market Analyst</span>
+        </div>
+        <p class="footer-note">
+          Market summaries are curated by analysts and published for informational purposes.
+          This is a course project for CS177.
+        </p>
+        <div class="footer-links">
+          <a href="#latest">Latest</a>
+          <a href="#archive">Archive</a>
+          <a href="#subscribe">Subscribe</a>
+          <a href="/admin">Admin</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

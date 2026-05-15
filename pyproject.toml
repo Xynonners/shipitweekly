@@ -1,0 +1,30 @@
+[project]
+name = "market-analyst-app"
+version = "0.1.0"
+description = "Market summary publishing, archive, search, subscription, and admin app."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115.0,<1.0.0",
+  "jinja2>=3.1.4,<4.0.0",
+  "pydantic-settings>=2.4.0,<3.0.0",
+  "psycopg[binary]>=3.2.1,<4.0.0",
+  "sqlalchemy>=2.0.32,<3.0.0",
+  "uvicorn[standard]>=0.30.6,<1.0.0"
+]
+
+[project.optional-dependencies]
+dev = [
+  "ruff>=0.6.8,<1.0.0"
+]
+
+[tool.uv]
+# Supply-chain hardening: only resolve packages published at least 7 days before
+# project creation date (2026-05-15). Use `uv sync` so this policy is enforced.
+exclude-newer = "2026-05-08T00:00:00Z"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["B008"]
